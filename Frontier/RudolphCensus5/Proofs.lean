@@ -1,0 +1,143 @@
+module
+
+public import Frontier.RudolphCensus5.Statements
+
+@[expose] public section
+
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+
+namespace Frontier.RudolphCensus5
+open Frontier.RudolphLift Frontier.RudolphSingular Frontier.RudolphSmooth
+  Frontier.RudolphSpace Frontier.RudolphTower Frontier.RudolphZHolonomy
+  Frontier.RudolphRim Frontier.RudolphSmoothBoundary Frontier.RudolphTransport
+  Frontier.RudolphWedge Frontier.RudolphCharacters Frontier.RudolphHeight
+  Frontier.RudolphHeightBoundary Frontier.RudolphTube Frontier.RudolphDiskGluing
+  Frontier.RudolphZeroSurgery Frontier.RudolphZZNeat Frontier.RudolphFilled
+  Frontier.RudolphShiftHomology Frontier.RudolphCircle Frontier.RudolphPhase Frontier.RudolphFlight
+  Frontier.RudolphMonodromy Frontier.RudolphPageTower Frontier.RudolphMeridianLog
+open Frontier.RudolphJoint Frontier.RudolphCapPage
+open scoped Topology
+noncomputable section
+
+variable {n m p : ℕ} [Fact p.Prime] {kn : Fin n → Loop} {idx : Fin m → Fin n} {pos : Fin m → Bool}
+open Frontier.RudolphBookSatellite Frontier.RudolphSeamOrbit
+open Frontier.RudolphSpine Frontier.RudolphPatternChart Frontier.RudolphBookActual
+  Frontier.RudolphBookSum Frontier.RudolphBookCyclic Frontier.RudolphBookLoops
+  Frontier.RudolphBookAnnuli Frontier.RudolphHandlePeriods Frontier.RudolphSeamPaths
+
+open Frontier.RudolphSmoothSigned Frontier.RudolphCircle
+open Frontier.RudolphOutcome Frontier.RudolphRings Frontier.RudolphRevolve
+  Frontier.RudolphSeamLift Frontier.RudolphSeamAffine Frontier.RudolphYLine
+  Frontier.RudolphLiftSum Frontier.RudolphTogether Frontier.RudolphSeamCriteria
+  Frontier.RudolphLagFinish Frontier.RudolphHandleCups Frontier.RudolphHandleCharacters
+  Frontier.RudolphPageH1 Frontier.RudolphStokes Frontier.RudolphSeamExact Frontier.RudolphSeamLines
+  Frontier.RudolphAlternative Frontier.RudolphXPage Frontier.RudolphTrace Frontier.RudolphCaps
+  Frontier.RudolphPageDual Frontier.RudolphOriented Frontier.RudolphTowers
+
+
+open Frontier.RudolphDual4Rank Frontier.RudolphDual4Compact Frontier.RudolphAtlas4
+open Frontier.RudolphZSurface Frontier.RudolphPlaces
+open scoped Classical
+
+open Frontier.RudolphTested Frontier.RudolphHandle4Bridge Frontier.RudolphHandle4Tests
+  Frontier.RudolphHandle4Grid Frontier.RudolphHandle4Rim Frontier.RudolphHandle4Cycles
+  Frontier.RudolphBook4Join Frontier.RudolphBook4Model
+
+open Frontier.RudolphLinked Frontier.RudolphBook4Induct Frontier.RudolphResolution
+
+open Frontier.RudolphAscent Frontier.RudolphHandle4Bond Frontier.RudolphHandle4Mounted
+  Frontier.RudolphBookScale Frontier.RudolphSignedBook Frontier.RudolphBookTrace
+
+open Frontier.RudolphFusion Frontier.RudolphCounted
+  Frontier.RudolphCaps5Actual Frontier.RudolphCaps5Mount Frontier.RudolphMarked5
+set_option maxHeartbeats 6000000 in
+theorem census : Census5_Stmt := by
+  intro n m' p prime kn idx pos' G v ζ rev d e a le x t deg Z m reg h F D rad tube ha lt both path based sel data
+  refine Exists.elim (data) ?_
+  intro T rest0
+  refine Exists.elim rest0 ?_
+  intro r rest1
+  refine Exists.elim rest1 ?_
+  intro s info
+  refine ⟨T,r,s,info.1,info.2.1,info.2.2.1,info.2.2.2.1,?_⟩
+  refine Exists.elim (info.2.2.2.2) ?_
+  intro U rest0
+  refine Exists.elim rest0 ?_
+  intro B rest1
+  refine Exists.elim rest1 ?_
+  intro H rest
+  let _ := H.add
+  let _ := H.top
+  refine ⟨U,B,H,rest.1,rest.2.1,?_⟩
+  refine Exists.elim (rest.2.2) ?_
+  intro R rest0
+  refine Exists.elim rest0 ?_
+  intro i rest1
+  refine Exists.elim rest1 ?_
+  intro fin act
+  let _ := fin
+  let real := act.2.2.2.2.1
+  let above := act.2.1
+  let moves := act.2.2.1
+  let num : RudolphZRoots.Numeric G.D G.S := G.label.numeric G.D.block
+  let div := info.2.1
+  let nz := info.2.2.1
+  let pos : 0 < s := Nat.pos_of_ne_zero (fun h0 => nz (h0 ▸ Nat.cast_zero))
+  let j := fun c : center T (p^(2*r+1)) s => H.e.symm (0,c)
+  refine ⟨R,i,fin,act.1,above,moves,act.2.2.2.1,real,?_⟩
+  intro P rel E
+  refine Exists.elim (act.2.2.2.2.2 P rel E) ?_
+  intro c rest0
+  refine Exists.elim rest0 ?_
+  intro q rest1
+  refine Exists.elim rest1 ?_
+  intro ω start
+  let forms := start.2.2.2.2.2.2
+  refine ⟨c,q,ω,start.1,start.2.1,start.2.2.1,start.2.2.2.1,start.2.2.2.2.1,start.2.2.2.2.2.1,
+    forms.1,forms.2.1,forms.2.2.1,forms.2.2.2.1,?_⟩
+  refine Exists.elim (forms.2.2.2.2) ?_
+  intro L rest0
+  refine Exists.elim rest0 ?_
+  intro w rest1
+  refine Exists.elim rest1 ?_
+  intro u pair
+  let layers := pair.2.2
+  refine ⟨L,w,u,pair.1,pair.2.1,layers.1,layers.2.1,layers.2.2.1,?_⟩
+  intro V I
+  refine Exists.elim (layers.2.2.2 V I) ?_
+  intro base rest0
+  refine Exists.elim rest0 ?_
+  intro z laws
+  let known := laws.2.2
+  refine ⟨base,z,laws.1,laws.2.1,known.1,known.2.1,?_⟩
+  refine Exists.elim (known.2.2) ?_
+  intro pts facts
+  let B' := marked G.D (LinearMap.range
+    (q.toLinearMap.comp (restriction (GaloisField p 2) le D.lines 0)))
+  have ok := (RudolphCaps5Actual.region num div V).1
+  have caps := RudolphCaps5Actual.actual (r := r) (s := s) H fin m.one rest.1
+    info.2.2.2.1 rest.2.1 sel.1 nz reg D R i above moves num div
+    (fun l => (RudolphSeamExact.units num sel.2.2.2.1 l).2)
+    V base I.u I.a z (fun l => (laws.1 l).2) B'.block _ known.2.1
+  let f₀ := q.toLinearMap.comp (restriction (GaloisField p 2) le D.lines 0)
+  let W := cups B' (LinearMap.BilinForm.congr q ω) f₀
+  have witness := RudolphForm5.witness G.D c q ω f₀ start.2.2.1
+  have transfer := RudolphForm5.form tube ha lt path based m reg both.1 H D R i fin above moves L c start.1 (k := GaloisField p 2)
+  let nd := fun l (hl : least B' W l) => Exists.elim (witness l hl) fun w someZ =>
+      Exists.elim someZ fun z nz => transfer w z nz
+  let record (l) (hl : least B' W l) :=
+    RudolphMarked5.report (B := B') (f := W) (d := l) (s := s) (r := r+1) (R := R) (T := T) (j := j) (z := z l) (P := pts l hl)
+      act.1 pair.1 pair.2.1 layers.2.1 real (nd l hl) pos
+      (a := fun j c side => seam (V j) (RudolphRings.rim side) c)
+      (i := i) ⟨_,(caps l hl (pts l hl) (facts.1 l hl) _ ok).2⟩
+  refine ⟨pts,facts.1,ok,fun l hl => ⟨record l hl,caps l hl (pts l hl) (facts.1 l hl)⟩,?_⟩
+  intro matchesAll
+  exact facts.2 (fun l hl => RudolphMarked5.close (T := T) (j := j) (R := R) (s := s) (r := r+1) (z := z l) (P := pts l hl) (le := le) (record l hl) (matchesAll l hl))
+
+end
+end Frontier.RudolphCensus5

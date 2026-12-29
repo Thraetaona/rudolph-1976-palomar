@@ -1,0 +1,232 @@
+module
+
+public import Frontier.RudolphProof10.Statements
+
+@[expose] public section
+
+
+section
+set_option autoImplicit false
+set_option warningAsError true
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option maxHeartbeats 1800000
+noncomputable section
+open Frontier.RudolphSingular Frontier.RudolphZHolonomy
+open scoped Classical
+namespace Frontier.RudolphProof10
+
+
+open Frontier.RudolphLift Frontier.RudolphSingular Frontier.RudolphSmooth
+  Frontier.RudolphSpace Frontier.RudolphTower Frontier.RudolphZHolonomy
+  Frontier.RudolphRim Frontier.RudolphSmoothBoundary Frontier.RudolphTransport
+  Frontier.RudolphWedge Frontier.RudolphCharacters Frontier.RudolphHeight
+  Frontier.RudolphHeightBoundary Frontier.RudolphTube Frontier.RudolphDiskGluing
+  Frontier.RudolphZeroSurgery Frontier.RudolphZZNeat Frontier.RudolphFilled
+  Frontier.RudolphShiftHomology Frontier.RudolphCircle Frontier.RudolphPhase Frontier.RudolphFlight
+  Frontier.RudolphMonodromy Frontier.RudolphPageTower Frontier.RudolphMeridianLog
+open Frontier.RudolphJoint Frontier.RudolphCapPage
+open scoped Topology
+
+
+variable {n m p : ℕ} [Fact p.Prime] {kn : Fin n → Loop} {idx : Fin m → Fin n} {pos : Fin m → Bool}
+open Frontier.RudolphBookSatellite Frontier.RudolphSeamOrbit
+open Frontier.RudolphSpine Frontier.RudolphPatternChart Frontier.RudolphBookActual
+  Frontier.RudolphBookSum Frontier.RudolphBookCyclic Frontier.RudolphBookLoops
+  Frontier.RudolphBookAnnuli Frontier.RudolphHandlePeriods Frontier.RudolphSeamPaths
+
+open Frontier.RudolphSmoothSigned Frontier.RudolphCircle
+open Frontier.RudolphOutcome Frontier.RudolphRings Frontier.RudolphRevolve
+  Frontier.RudolphSeamLift Frontier.RudolphSeamAffine Frontier.RudolphYLine
+  Frontier.RudolphLiftSum Frontier.RudolphTogether Frontier.RudolphSeamCriteria
+  Frontier.RudolphLagFinish Frontier.RudolphHandleCups Frontier.RudolphHandleCharacters
+  Frontier.RudolphPageH1 Frontier.RudolphStokes Frontier.RudolphSeamExact Frontier.RudolphSeamLines
+  Frontier.RudolphAlternative Frontier.RudolphXPage Frontier.RudolphTrace Frontier.RudolphCaps
+  Frontier.RudolphPageDual Frontier.RudolphOriented Frontier.RudolphTowers
+
+
+open Frontier.RudolphDual4Rank Frontier.RudolphDual4Compact Frontier.RudolphAtlas4
+open Frontier.RudolphZSurface Frontier.RudolphPlaces
+
+
+open Frontier.RudolphTested Frontier.RudolphHandle4Bridge Frontier.RudolphHandle4Tests
+  Frontier.RudolphHandle4Grid Frontier.RudolphHandle4Rim Frontier.RudolphHandle4Cycles
+  Frontier.RudolphBook4Join Frontier.RudolphBook4Model
+
+open Frontier.RudolphLinked Frontier.RudolphBook4Induct Frontier.RudolphResolution
+
+open Frontier.RudolphAscent Frontier.RudolphHandle4Bond Frontier.RudolphHandle4Mounted
+  Frontier.RudolphBookScale Frontier.RudolphSignedBook Frontier.RudolphBookTrace
+
+open Frontier.RudolphFusion
+open Frontier.RudolphCounted Frontier.RudolphCaps5Actual Frontier.RudolphHandles5Attach
+  Frontier.RudolphHandles5Patch Frontier.RudolphHandles5Detect
+
+
+set_option maxHeartbeats 15000000
+theorem cancel :
+  ∀ {n m p : ℕ} [Fact p.Prime] {kn : Fin n → Loop} {idx : Fin m → Fin n} {pos : Fin m → Bool}
+    {G : RudolphSmoothSigned.Diagram kn idx pos} {v : Fin n → ℤ}
+    {ζ : GaloisField p 2} {rev : Equiv.Perm (RudolphXPage.Ix G.D)}
+    {W : Fin m → Chart} {A : ∀ k, RudolphBookGlue.Book (Piece W k)} {k d : Loop},
+    ∀ {ρ : ℝ} {xs : List Loop},
+    (∀ i j, Isotopic (kn i) (kn j) → i = j) →
+    (∀ i, count idx pos i = v i) → Selected G v p ζ rev → Exterior k d p G.S → Cap G v ζ rev → Sources G ρ W A →
+    RudolphAlign10.Issued G ρ A →
+    (∀ k, RudolphReturn7F.Rotational (A k) (RudolphHandles5Socket.faceSet (W k) (1/4))) →
+    HasSum xs k → RudolphAffine9.Grove9 W k → ∀ i, v i = 0 := by
+
+  intro n m p prime kn idx pos G v ζ rev W A k d ρ xs di counts sel ext cap sources locked clean hs sum
+  obtain ⟨d',e,r,neat,eq,tube,rest⟩ := ext
+  by_cases hm : 0 < m
+  case neg =>
+    have empty : IsEmpty (Fin m) := ⟨fun j => hm (Nat.zero_le _ |>.trans_lt j.isLt)⟩
+    intro i
+    rw [← counts i]
+    simp [RudolphSmooth.count]
+  have hn : 0 < G.N := (Nat.zero_le _).trans_lt (G.label.root ⟨0,hm⟩).val.isLt
+  have ready := fun j => (sources.1.2 j).1.1
+  obtain ⟨a,info⟩ := (RudolphAffine9.layout sum ready neat.1 tube).exists
+  obtain ⟨ha,lt,s,S,compact,i,j,layout,linked9⟩ := info
+  obtain ⟨_,_,_,slopes,_,_,le,_,fg,x,mem,coord,loops⟩ := rest a ha lt
+  let _ := fg x.val
+  obtain ⟨t,ht,_,_,_,_,st⟩ := loops s
+  obtain ⟨Q,fit,mat,_,hist⟩ := RudolphBookActual.actual sources layout
+  have vanish := RudolphSlit.uncapped hs neat.1 tube ha lt mat
+  refine Exists.elim (cap tube ha lt le _ st s ht Q mat) ?_
+  intro B b
+  refine Exists.elim b.2.2 ?_
+  intro P law
+  refine Exists.elim law.2.2.2 ?_
+  intro deg data
+  refine Exists.elim data ?_
+  intro Z data
+  refine Exists.elim data ?_
+  intro mer data
+  refine Exists.elim data ?_
+  intro reg facts
+  refine Exists.elim facts.2 ?_
+  intro h hh
+  refine Exists.elim hh.2.2.1 ?_
+  intro J hj
+  refine Exists.elim hh.2.2.2 ?_
+  intro D result
+  have keep := result.1 vanish
+  have sufficient := RudolphDual4Compact.sufficient le reg (l := AddMonoidHom.id ℤ)
+    (u := 1) rfl hh.1 facts.1.1
+  have rank := sufficient (RudolphDomain.actual tube ha lt reg (l := AddMonoidHom.id ℤ) (u := 1) rfl hh.1)
+  have use := RudolphTested.test (F := B) sel keep result.2.2.1 result.2.2.2
+  have ct := counted (F := B) tube ha lt hh.1 rank use
+  obtain ⟨leaves,mapY,roots,eqMap,pin,globe⟩ := RudolphPlaced9.pin tube ha lt layout fit linked9 P law.1 law.2.1 J
+  obtain ⟨γ,conf,onLayout⟩ := RudolphAlign10.line (G := G) (ρ := ρ) ready locked tube ha lt layout fit b.1 P
+    law.1 law.2.2.1 roots
+  obtain ⟨V,captured,align,atCuts⟩ := RudolphAlign10.exactSelect conf J hj D
+  have eqRoot (k c) : seam (V (G.label.root k).val) RudolphBookCyclic.inner c = mapY.comp (leaves k) := by
+    apply ContinuousMap.ext
+    intro z
+    apply J.injective
+    exact Subtype.ext (Subtype.ext (Subtype.ext ((align k c z).trans (eqMap _).symm)))
+  have restAt (z : ℤ) (y : Slice Z (full d' e a) h)
+      (hY : y ∈ RudolphConnector9.Domain j e a (fun y => (J y).val.val.val)) :
+      D.act z y = y := by
+    apply J.injective
+    apply Subtype.ext
+    apply Subtype.ext
+    apply Subtype.ext
+    rw [hj,D.above,AddMonoidHom.id_apply]
+    have he : (⟨Z.proj y.val,y.property.1⟩ : ↥(full d' e a)) = (J y).val := Subtype.ext (hj y).symm
+    rw [he]
+    rcases hY with ⟨u,hu⟩|⟨w,hw⟩
+    · have mem : j (u,1) ∈ RudolphDiskExterior.outer e a := by
+        rw [layout.cover]
+        exact Or.inr (Set.mem_range_self _)
+      let x' : ↥(page Q.phase) := ⟨⟨_,mem⟩,(fit.2 _ _ _ rfl).1⟩
+      have hx : (P (Quot.mk _ (.inl x'))).val.val.val = j (u,1) := by
+        simpa only [B.flow.start,Q.flow.start] using law.1 x' 0
+      have ey : J y = P (Quot.mk _ (.inl x')) := Subtype.ext
+        (Subtype.ext (Subtype.ext (hu.trans hx.symm)))
+      rw [ey,law.1,hx,(fit.2 x'.val u 1 rfl).2,cis_int,one_mul]
+    have hx : (P (Quot.mk _ (.inr w))).val.val.val = e (w.val,(a:ℂ)) := by
+      simpa [B.flow.start,cis_zero,RudolphCapPage.orient] using law.2.1 w 0
+    have ey : J y = P (Quot.mk _ (.inr w)) := Subtype.ext
+      (Subtype.ext (Subtype.ext (hw.trans hx.symm)))
+    rw [ey,law.2.1,hx,cis_int]
+    simp [RudolphCapPage.orient]
+  have stable := captured.1
+  have adjacent := RudolphSurface7TSelect.adjacent captured
+  have path := (RudolphFilled.body xs k d' hs neat.1 e r tube a ha lt).2.2.2.1
+  obtain ⟨t₂,cp,thick⟩ := RudolphThick5.slice tube ha lt reg hh.1.1 D
+  let _ := RudolphThick5.connected path b.2.1 reg mer.one D
+  have complete := RudolphCensus5.census (F := B) tube ha lt hh.1 path b.2.1 sel ct
+  have pageFix := RudolphReturn7J.cap ready clean tube ha lt layout fit b.1 P law.1 law.2.2.1
+  have pol := RudolphReturn7J.polar (R := D) pageFix hj G.nz (stable.2.2.2 G.S dvd_rfl).2.2
+  have sp := RudolphReturn7E.split (R := D) (RudolphReturn7J.forget pageFix) hj G.nz stable.2.2.1
+    (stable.2.2.2 G.S dvd_rfl).2.2
+  have two := RudolphCaps5Open.cover stable
+  have calculus : RudolphOrbit5.Calculus (trim V) := RudolphOrbit5.calculus two
+  obtain ⟨U,r₀,info,localU,pl,ind⟩ := RudolphJoin5.join G J hj D V stable.1
+  let sites := fun i => {y : Slice Z (full d' e a) h | (J y).val ∈ Set.range (V i).family.place}
+  have sec : Sections U sites := by
+    refine ⟨localU,?_⟩
+    intro i j ne
+    exact Set.disjoint_left.mpr (fun {y} hi hj =>
+      Set.disjoint_left.mp ((RudolphCaps5Cuts.disjoint stable.1).1 i j ne) hi hj)
+  let y := Classical.arbitrary (Slice Z (full d' e a) h)
+  let paths := fun z => PathConnectedSpace.somePath y z
+  obtain ⟨f,graph⟩ := RudolphSurface6LGraph.graph stable paths
+  have closing : RudolphSurface7IWall.Closing V y := by
+    obtain ⟨u,free,sum0⟩ := pin paths
+    refine RudolphOrder8.close (G := G) (V := V) paths u sum0 ?_
+    intro k c
+    rw [eqRoot k c]
+    exact free k
+  have sk : (G.S : GaloisField p 2) ≠ 0 := by
+    intro h
+    apply sel.2.2.2.1
+    rwa [ZMod.natCast_eq_zero_iff,← CharP.cast_eq_zero_iff (GaloisField p 2) p]
+  obtain ⟨P',pa,atc,sees⟩ := RudolphSurface7KFinish.initial stable hj graph hn sk adjacent closing
+  obtain ⟨Q',rel,⟨I⟩,T,reads⟩ := RudolphHandles5Patch.assemble thick sel sec
+    (fun i => (info i).2.2.2.2) pa atc sees
+  have least := RudolphLeast9.defect (F := B) tube ha lt path b.2.1 hh.1.1 stable <|
+    RudolphDefect7.defect (F := B) di counts sel (RudolphCensus7.census (F := B)
+      tube ha lt hh.1 path b.2.1 complete stable calculus sp pol Q' rel T I)
+  have prep := RudolphFrame10.prepare layout.left onLayout atCuts
+  have split := RudolphAmbient10.split (G := G) (ρ := ρ) tube ha lt layout fit b.1 P
+    law.1 law.2.1 roots onLayout J
+  have cl := RudolphTerminal10.closed (b := fun y => (J y).val.val.val) j tube ha lt (by fun_prop)
+  exact RudolphReject10.eliminate (F := B) least
+    (RudolphGlobal10.assemble hm cl stable.2.2.1 globe eqRoot restAt prep hj split)
+
+theorem rudolph : Frontier.RudolphSmooth.Rudolph := by
+  intro n K a alg nt di m idx pos ct k d hs hd
+  obtain ⟨_,G,p,prime,ζ,rev,sel,ext,cap,prior⟩ := ascent K a alg nt di idx pos ct k d hs hd
+  let _ := prime
+  have towers := Filter.eventually_all.mpr (fun i => RudolphTower9.tower _ _ _ (G.rep i).tower)
+  obtain ⟨ρ,towers,init⟩ := (towers.and (RudolphSigned8.sources G)).exists
+  obtain ⟨W,A,sources,signs⟩ := init
+  have piece (j : Fin m) :
+      ∃ B : RudolphBookGlue.Book (Piece W j),
+        Marked (W j) (1/4) 0 B ∧ RudolphCord8.Attached (pos j) (G.rep (idx j)).a ρ (G.rep (idx j)).ts B ∧
+        RudolphReturn7F.Rotational B (RudolphHandles5Socket.faceSet (W j) (1/4)) ∧
+        (let R := G.rep (idx j)
+         ∃ h C, RudolphSignedBook.Transports (RudolphBookNest.model R.a ρ R.ts) (W j) (1/4) (pos j) h ∧
+           RudolphSignedBook.Preserves h C B ∧ RudolphTower9.Complete R.m R.a ρ R.ts C ∧
+           RudolphSurface7PSweep.Fixed R.a ρ R.ts C) := by
+    obtain ⟨u,tr⟩ := (sources.1.2 j).2
+    obtain ⟨C,hC,tC,detail⟩ := towers (idx j)
+    obtain ⟨B,hB,pres⟩ := tr.2 _ _ hC
+    rw [show RudolphSignedBook.oriented (pos j) 0 = 0 by cases pos j <;> simp [RudolphSignedBook.oriented]] at hB
+    exact ⟨B,hB,RudolphCord8.transfer tr pres tC.1,RudolphReturn7I.transport tr pres tC.2,u,C,tr,pres,detail,tC.1⟩
+  choose B hB using piece
+  have src : Sources G ρ W B := ⟨sources.1,fun j => ⟨(hB j).1,weak (RudolphHandles5Nest.weak (RudolphCaps5Sweep.rooted (RudolphSurface7QSigned.locked (RudolphCord8.forget (hB j).2.1))))⟩⟩
+  have grove := RudolphAffine9.assemble RudolphMotion8.mobility (W := W) (Y := occurrence K idx pos)
+    (fun j => ⟨(sources.1.2 j).1.1.1,(signs j).2⟩) k hs
+  exact cancel (ρ := ρ) di ct sel ext cap src (fun j => (hB j).2.2.2)
+    (fun j => (hB j).2.2.1) hs grove
+
+theorem independent : Independence_Stmt := RudolphAnnulus8M.compare.2.mp rudolph
+
+end Frontier.RudolphProof10
+end
+end

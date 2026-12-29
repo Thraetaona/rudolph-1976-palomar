@@ -1,0 +1,173 @@
+module
+
+public import Frontier.RudolphCaps5Cuts.Statements
+
+@[expose] public section
+
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+
+namespace Frontier.RudolphCaps5Cuts
+open Frontier.RudolphPhase Frontier.RudolphHelix Frontier.RudolphZSurface Frontier.RudolphYLine
+  Frontier.RudolphRimAction Frontier.RudolphPlaces Frontier.RudolphEichler Set Topology
+noncomputable section
+
+
+open Frontier.RudolphTowers Frontier.RudolphWinding Frontier.RudolphZRoots
+  Frontier.RudolphXPage Frontier.RudolphSmoothSigned Frontier.RudolphSmooth
+  Frontier.RudolphPageH1 Frontier.RudolphSingular Frontier.RudolphHandlePeriods
+  Frontier.RudolphPhase Frontier.RudolphFlight Frontier.RudolphMonodromy
+  Frontier.RudolphPatternChart Frontier.RudolphPatternFlow Frontier.RudolphBookGlue
+  Frontier.RudolphBookScale Frontier.RudolphBookActual Frontier.RudolphSeamPaths
+  Frontier.RudolphHandle4Grid Frontier.RudolphHandle4Bridge
+  Frontier.RudolphHandle4Cycles Frontier.RudolphHandle4Tests
+  Frontier.RudolphHandle4Radial Frontier.RudolphHandle4Rim
+  Frontier.RudolphCircle FreeAddCommGroup
+open Set Filter Topology
+open scoped unitInterval Classical
+
+open Frontier.RudolphHandles5Cover
+
+open Frontier.RudolphHandles5Branch Frontier.RudolphHandles5Probe Frontier.RudolphHandles5Rank
+open Frontier.RudolphBookSatellite Frontier.RudolphBookTrace Frontier.RudolphSmoothBranch
+  Frontier.RudolphBookNest Frontier.RudolphSignedBook Frontier.RudolphBookSum
+  Frontier.RudolphSmoothProfile Frontier.RudolphHandle4Bond
+open Frontier.RudolphHandles5Socket
+open Frontier.RudolphBookBasis Frontier.RudolphSmoothBraids
+  Frontier.RudolphContact Frontier.RudolphNestedLead
+  Frontier.RudolphDisplacement Frontier.RudolphCableChain Frontier.RudolphSmoothDetour
+  Frontier.RudolphNestedLink
+open Frontier.RudolphHandles5Nest Frontier.RudolphDiskExterior Frontier.RudolphFilled
+
+open Frontier.RudolphTrace Frontier.RudolphCapPage Frontier.RudolphBookAnnuli
+  Frontier.RudolphBookSlots Frontier.RudolphBookCyclic Frontier.RudolphBookLoops
+  Frontier.RudolphCaps5Actual
+
+open Frontier.RudolphXTurn
+
+open Frontier.RudolphCaps5Site Frontier.RudolphRings
+
+private theorem annuliAt {X : Type} [TopologicalSpace X] {D : Book X} {n p q : ℕ}
+    (hn : 0 < n) (hp : 0 < p) (cop : p.Coprime q)
+    {b : ℝ} {C : Book ↥(shell p q)} (pat : Pattern p q b C)
+    {i : C(↥(shell p q),X)} (h : Site C D n i) (s : Bool) :
+    ∃ f : Annuli D n p q b s, f.place = i := by
+  obtain ⟨inj,c,ph,mo,_⟩ := h
+  obtain ⟨L⟩ := slots n hn c
+  let f : C(Rings n,X) := i.comp ⟨_,cont hp q s L⟩
+  have member (v z : Circle) (r : Radial) :
+      D.phase (i (point hp q s v z r)) = c * v ^ n := by
+    rw [ph,pat.phase]
+    change c * direction (value p q (location p q s v z r)) ^ n = _
+    rw [loc_value hp,unit]
+  have move (k : ℕ) (j : Fin n) (z : Circle) (r : Radial) :
+      D.flow.go (k,f (j,z,r)) = f (L.step^[k] j,cis ((k/(n:ℝ))*rate p q b s r) * z,r) := by
+    let v := L.label j
+    change D.flow.go (k,i (point hp q s v z r)) = i (point hp q s (L.label (L.step^[k] j))
+      (cis ((k/(n:ℝ))*rate p q b s r) * z) r)
+    rw [mo]
+    apply congrArg i
+    apply Subtype.ext
+    rw [pat.collar _ _ (coord s v z r) rfl,twist,L.turn]
+    rfl
+  refine ⟨⟨c,L,i,inj,f,inj.comp (inject hp cop s L),?_,?_,?_,move,?_⟩,rfl⟩
+  · rintro ⟨j,z,r⟩
+    exact (member _ _ _).trans (L.one j)
+  · intro j z r
+    exact ⟨point hp q s (L.label j) z r,rfl,rfl⟩
+  · intro v z r y e h
+    have ey : y = point hp q s v z r := Subtype.ext e
+    rw [ey,member] at h
+    obtain ⟨j,eq⟩ := L.onto v h
+    refine ⟨j,eq,?_⟩
+    rw [ey,← eq]
+    rfl
+  intro j z r
+  rw [move,L.cycle,div_self (by positivity : (n:ℝ) ≠ 0),one_mul]
+
+
+set_option maxHeartbeats 1200000 in
+theorem cuts : Cuts_Stmt := by
+  rintro X _ n m K idx pos A D Z h x G ⟨tag,sites⟩ J hj R
+  have num : Numeric G.D G.S := G.label.numeric G.D.block
+  suffices every : ∀ i, ∃ V : Cut G.D i R,
+      (∃ C, Pattern (G.D.p i) (G.D.q i) V.b C ∧ Site C D (G.D.copies i) V.family.place) ∧
+      Clear V.family.place ∅ ∧
+      (∀ y, tag (V.family.place y) = some (G.label.number i).val) ∧
+      (∀ u, (J (V.circles u)).val = V.family.chart u) by
+    choose V good using every
+    exact ⟨V,tag,good⟩
+  intro i
+  obtain ⟨b,C,e,pat,site,cl,labels,inc⟩ := sites i
+  have hp := lt_of_lt_of_le (by decide : 0 < 2) (num.size i).1
+  obtain ⟨f,rfl⟩ := annuliAt (num.level i) hp (num.coprime i) pat site (G.D.positive (G.D.root i))
+  have first := ((endpoints (G.D.p i) (G.D.q i) b _ RudolphBookCyclic.inner).1 rfl).trans inc
+  have last : rate (G.D.p i) (G.D.q i) b (G.D.positive (G.D.root i)) outerRim =
+      turns (G.D.outgoing i) := by
+    rw [(endpoints _ _ _ _ outerRim).2 rfl,Frontier.RudolphTowers.Forest.outgoing]
+    cases G.D.positive (G.D.root i) <;> simp [turns,oriented,neg_div]
+  let F : C(Rings (G.D.copies i), Slice Z A h) :=
+    ⟨fun y => J.symm ⟨f.chart y,f.inPage y⟩,J.symm.continuous.comp
+      (f.chart.continuous.subtype_mk _)⟩
+  have defn (y) : J (F y) = ⟨f.chart y,f.inPage y⟩ := J.apply_symm_apply _
+  have above (y) : Z.proj (F y).val = (f.chart y).val := by
+    rw [← hj,defn]
+  have inj : Function.Injective F := by
+    intro y z e
+    apply f.inj
+    exact Subtype.ext ((above y).symm.trans ((congrArg (fun u : Slice Z A h => Z.proj u.val) e).trans
+      (above z)))
+  have push (k : ℕ) (u v) (ev : D.flow.go (k,f.chart u) = f.chart v) :
+      R.act k (F u) = F v := by
+    apply J.injective
+    apply Subtype.ext
+    apply Subtype.ext
+    rw [hj,hj,R.above,above v]
+    have e : (⟨Z.proj (F u).val,(F u).property.1⟩ : ↥A) = f.chart u := Subtype.ext (above _)
+    rw [e,AddMonoidHom.id_apply,Int.cast_natCast,ev]
+  refine ⟨⟨b,f,first,last,F,inj,above,?_,?_,?_⟩,⟨C,pat,site⟩,cl,labels,fun u => congrArg Subtype.val (defn u)⟩
+  · intro k j z r
+    exact push k _ _ (f.moves k j z r)
+  · intro j z
+    apply push
+    rw [f.after,first]
+    rfl
+  intro j z
+  apply push
+  rw [f.after,last]
+  rfl
+
+
+theorem disjoint : Disjoint_Stmt := by
+  rintro X _ n m K idx pos A D Z h x G R J V ⟨tag,sites⟩
+  have apart : ∀ i j, i ≠ j → Disjoint (range (V i).family.place) (range (V j).family.place) := by
+    intro i j ne
+    apply Set.disjoint_left.mpr
+    rintro _ ⟨u,rfl⟩ ⟨v,hv⟩
+    exact ne (G.label.number.injective (Subtype.ext (Option.some.inj
+      (((sites i).2.2.1 u).symm.trans ((congrArg tag hv.symm).trans ((sites j).2.2.1 v))))))
+  refine ⟨apart,?_⟩
+  have inside (i : Fin G.N) (c z r) :
+      (J ((V i).circles (c,z,r))).val ∈ range (V i).family.place := by
+    rw [(sites i).2.2.2]
+    obtain ⟨y,_,ey⟩ := (V i).family.inside c z r
+    exact ⟨y,ey.symm⟩
+  rintro i c d _ ⟨z,rfl⟩ ⟨j,a,w,r,left,right,eq⟩
+  change (V j).circles (a,w,r) = (V i).circles (c,z,RudolphRings.rim d) at eq
+  have same : i = j := by
+    by_contra ne
+    apply Set.disjoint_left.mp (apart i j ne) (inside i c z (RudolphRings.rim d))
+    rw [← eq]
+    exact inside j a w r
+  subst j
+  have e : r = RudolphRings.rim d := congrArg (fun u => u.2.2) ((V i).injective eq)
+  cases d
+  · exact right e
+  · exact left e
+
+end
+end Frontier.RudolphCaps5Cuts

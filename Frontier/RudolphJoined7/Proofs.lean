@@ -1,0 +1,82 @@
+module
+
+public import Frontier.RudolphJoined7.Statements
+
+@[expose] public section
+
+
+set_option autoImplicit false
+set_option warningAsError true
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option maxHeartbeats 1800000
+noncomputable section
+open Frontier.RudolphSingular Frontier.RudolphZHolonomy
+open scoped Classical
+namespace Frontier.RudolphJoined7
+open Frontier.RudolphLift Frontier.RudolphSingular Frontier.RudolphSmooth
+  Frontier.RudolphSpace Frontier.RudolphTower Frontier.RudolphZHolonomy
+  Frontier.RudolphRim Frontier.RudolphSmoothBoundary Frontier.RudolphTransport
+  Frontier.RudolphWedge Frontier.RudolphCharacters Frontier.RudolphHeight
+  Frontier.RudolphHeightBoundary Frontier.RudolphTube Frontier.RudolphDiskGluing
+  Frontier.RudolphZeroSurgery Frontier.RudolphZZNeat Frontier.RudolphFilled
+  Frontier.RudolphShiftHomology Frontier.RudolphCircle Frontier.RudolphPhase Frontier.RudolphFlight
+  Frontier.RudolphMonodromy Frontier.RudolphPageTower Frontier.RudolphMeridianLog
+open Frontier.RudolphJoint Frontier.RudolphCapPage
+open scoped Topology
+
+
+variable {n m p : ℕ} [Fact p.Prime] {kn : Fin n → Loop} {idx : Fin m → Fin n} {pos : Fin m → Bool}
+open Frontier.RudolphBookSatellite Frontier.RudolphSeamOrbit
+open Frontier.RudolphSpine Frontier.RudolphPatternChart Frontier.RudolphBookActual
+  Frontier.RudolphBookSum Frontier.RudolphBookCyclic Frontier.RudolphBookLoops
+  Frontier.RudolphBookAnnuli Frontier.RudolphHandlePeriods Frontier.RudolphSeamPaths
+
+open Frontier.RudolphSmoothSigned Frontier.RudolphCircle
+open Frontier.RudolphOutcome Frontier.RudolphRings Frontier.RudolphRevolve
+  Frontier.RudolphSeamLift Frontier.RudolphSeamAffine Frontier.RudolphYLine
+  Frontier.RudolphLiftSum Frontier.RudolphTogether Frontier.RudolphSeamCriteria
+  Frontier.RudolphLagFinish Frontier.RudolphHandleCups Frontier.RudolphHandleCharacters
+  Frontier.RudolphPageH1 Frontier.RudolphStokes Frontier.RudolphSeamExact Frontier.RudolphSeamLines
+  Frontier.RudolphAlternative Frontier.RudolphXPage Frontier.RudolphTrace Frontier.RudolphCaps
+  Frontier.RudolphPageDual Frontier.RudolphOriented Frontier.RudolphTowers
+
+
+open Frontier.RudolphDual4Rank Frontier.RudolphDual4Compact Frontier.RudolphAtlas4
+open Frontier.RudolphZSurface Frontier.RudolphPlaces
+
+
+open Frontier.RudolphTested Frontier.RudolphHandle4Bridge Frontier.RudolphHandle4Tests
+  Frontier.RudolphHandle4Grid Frontier.RudolphHandle4Rim Frontier.RudolphHandle4Cycles
+  Frontier.RudolphBook4Join Frontier.RudolphBook4Model
+
+open Frontier.RudolphLinked Frontier.RudolphBook4Induct Frontier.RudolphResolution
+
+open Frontier.RudolphAscent Frontier.RudolphHandle4Bond Frontier.RudolphHandle4Mounted
+  Frontier.RudolphBookScale Frontier.RudolphSignedBook Frontier.RudolphBookTrace
+
+open Frontier.RudolphFusion
+open Frontier.RudolphCounted Frontier.RudolphCaps5Actual Frontier.RudolphHandles5Attach
+  Frontier.RudolphHandles5Patch Frontier.RudolphHandles5Detect
+
+
+set_option maxHeartbeats 6600000
+
+
+theorem branch : Branch_Stmt := by
+  intro m W Y re route p q j a b c l r sp
+  exact route p q j a b c sp (re p (j ∘ Fin.castAdd q) a l).1 (re q (j ∘ Fin.natAdd p) b r).1
+
+theorem current : Current_Stmt := by
+  intro n K a alg nt di m idx pos ct k d hs hd
+  obtain ⟨zero,scope,bridge,laws,eq,free,diff,resolve,G,p,prime,ζ,rev,sel,ext,cap,rest⟩ :=
+    RudolphTarget7.current K a alg nt di idx pos ct k d hs hd
+  let _ := prime
+  refine ⟨zero,scope,bridge,laws,eq,free,diff,resolve,G,p,prime,ζ,rev,sel,ext,cap,?_⟩
+  filter_upwards [rest,RudolphRouted7.actual G] with ρ facts route
+  obtain ⟨installed,img,W,A,src,build,mnt,charts,bin,sum,re,sup,act⟩ := facts
+  exact ⟨installed,img,W,A,src,build,mnt,charts,bin,sum,re,branch re (route W A src),sup,act⟩
+
+end Frontier.RudolphJoined7
+end

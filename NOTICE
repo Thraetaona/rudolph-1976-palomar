@@ -1,0 +1,35 @@
+Rudolph's Conjecture in Smooth Knot Concordance (Lean 4 Formalization)
+Copyright 2026 Fereydoun Memarzanjany
+
+Original code in this repository is licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+------------------------------------------------------------------------
+Third-Party Notices
+------------------------------------------------------------------------
+
+1. Quantum topology in Lean
+   https://github.com/formal-math-library/quantum-topology
+   (commit 4934c65b02a1a91fbdcd7ddc4a69bfd1e335ccbf)
+   Copyright 2026 Anthropic PBC and contributors (including David Jordan,
+   Agnes Beaudry, and Nima Afkhami-Jeddi).
+   Licensed under the Apache License, Version 2.0.
+
+   Scope of use and modifications:
+   - Under `Canon/`, 8 modules are included unmodified and 69 modules were
+     ported to Lean 4.34.1 and the pinned Mathlib revision (adjusting
+     elaboration options, API names, and compatibility lemmas), alongside
+     `Canon.Portfolio07Compat` and
+     `Canon.Other.Proofs.Lemmas.Topology.SingularHomology.RudolphOrientation`.
+   - Under `Frontier/`, `Portfolio02Characters`, `Portfolio07Chains`,
+     `Portfolio07Orientation`, `Portfolio07Top`, and `Portfolio08Kernel`
+     adapt character, singular-chain, orientation-cocycle, and boundary-kernel
+     arguments from that library to Lean 4.34.1.
+
+2. External Lake Dependencies (downloaded by Lake; not bundled)
+   Pinned in `lean-toolchain` and `lake-manifest.json`:
+   - Apache License, Version 2.0:
+     Lean 4, Mathlib (leanprover-community/mathlib4), batteries, aesop, Qq,
+     ProofWidgets4, import-graph, LeanSearchClient, plausible
+   - MIT License:
+     Cli, Copyright (c) 2021 mhuisi
