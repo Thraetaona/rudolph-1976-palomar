@@ -16,8 +16,8 @@ Third-Party Notices
    Licensed under the Apache License, Version 2.0.
 
    Scope of use and modifications:
-   - Under `Canon/`, 8 modules are included unmodified and 69 modules were
-     ported to Lean 4.34.1 and the pinned Mathlib revision (adjusting
+   - In the original Lean 4.34.1 release, 8 modules under `Canon/` were
+     included unmodified and 69 were ported to that release (adjusting
      elaboration options, API names, and compatibility lemmas), alongside
      `Canon.Portfolio07Compat` and
      `Canon.Other.Proofs.Lemmas.Topology.SingularHomology.RudolphOrientation`.
@@ -25,6 +25,10 @@ Third-Party Notices
      `Portfolio07Orientation`, `Portfolio07Top`, and `Portfolio08Kernel`
      adapt character, singular-chain, orientation-cocycle, and boundary-kernel
      arguments from that library to Lean 4.34.1.
+   - This distribution ports these sources again for the module system
+     and APIs of Lean 4.37.1 and its matching Mathlib. The eight previously
+     unchanged files have also been modified. See ThirdParty/CHANGES.md
+     and ThirdParty/NOTICE.
 
 2. External Lake Dependencies (downloaded by Lake; not bundled)
    Pinned in `lean-toolchain` and `lake-manifest.json`:

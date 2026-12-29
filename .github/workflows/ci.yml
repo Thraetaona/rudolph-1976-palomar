@@ -43,7 +43,7 @@ jobs:
               print(f"README.md: does not send a submitter to {form}")
               failed = True
           for document in sorted(pathlib.Path(".").rglob("*.md")):
-              if ".lake" in document.parts:
+              if ".lake" in document.parts or document.parts[:2] == ("vendor", "bundle"):
                   continue
               for number, line in enumerate(document.read_text().splitlines(), 1):
                   if retired.search(line):

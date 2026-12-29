@@ -1,5 +1,7 @@
 module
 
+-- Modified for the Rudolph port to Lean 4.37.1 from Quantum topology in Lean. See NOTICE.
+
 /-
 Metabolizers of pairings of finite abelian groups.
 -/

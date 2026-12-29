@@ -1,38 +1,49 @@
-# Rudolph's Conjecture (1976) in Lean 4 (Palomar Submission)
+# Rudolph's conjecture in smooth knot concordance
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25730769.svg)](https://doi.org/10.5281/zenodo.25730769)
 
-Machine-checked Lean `v4.37.1` proof of **Rudolph's Conjecture (1976)**: nontrivial algebraic knots (links of isolated irreducible complex plane curve singularities) are linearly independent over `ℤ` in the smooth knot concordance group ([Rudolph 1976, *Notices AMS* 23, p. 410](https://www.ams.org/journals/notices/197606/197606FullIssue.pdf); [Conway, Kim, and Politarczyk 2023, Conjecture 1](https://doi.org/10.2140/agt.2023.23.765)).
+**Nontrivial algebraic knots are linearly independent over the integers in the smooth knot concordance group.** This repository formalizes the question posed by Lee Rudolph in 1976 (*Notices of the AMS* 23, p. 410) in the formulation of [Conway, Kim and Politarczyk, Conjecture 1](https://doi.org/10.2140/agt.2023.23.765).
 
-**Corollary (Slice–Ribbon for algebraic knot combinations):** Every smoothly slice signed connected sum of algebraic knots is ribbon. Because every net multiplicity vanishes, the sum decomposes up to smooth isotopy into canceling pairs of knots with their concordance inverses (plus unknots), each bounding a classical ribbon disk in `B⁴`.
+Choose finitely many distinct nontrivial algebraic knot types. Take any connected sum of copies of those knots and their concordance inverses, in any order. If the sum bounds a smooth, properly embedded disk in the standard four-ball, each knot type occurs as often as its inverse.
 
-This repository packages the formalization (originally archived at [Thraetaona/rudolph-1976-lean](https://github.com/Thraetaona/rudolph-1976-lean), Zenodo DOI [`10.5281/zenodo.25730769`](https://doi.org/10.5281/zenodo.25730769)) in Lean `v4.37.1`'s `module` system with `Challenge.lean` / `Solution.lean` separation for multi-kernel verification via [Palomar](https://palomar-registry.org/) ([https://submit.palomar-registry.org/](https://submit.palomar-registry.org/)).
+**Informal corollary.** Every smoothly slice signed sum of algebraic knots is ribbon. The vanishing counts let us pair each knot with its reversed mirror. [Each pair bounds a ribbon disk](https://doi.org/10.1016/j.topol.2023.108417), and boundary connected sum preserves ribbonness. This deduction is outside the Lean targets. The result concerns smooth concordance and leaves the general slice–ribbon conjecture open.
 
-## Audit & Verification Surface
+## Reading the proof
 
-| Path | Role |
-| :--- | :--- |
-| [`Challenge.lean`](Challenge.lean) | Standalone statement surface importing only Mathlib (`Frontier.RudolphSmooth.rudolph : Rudolph`) |
-| [`Solution.lean`](Solution.lean) | Connects `Frontier.RudolphSmooth.rudolph` to the completed proof `Frontier.RudolphProof10.rudolph` |
-| [`comparator.json`](comparator.json) | `lake comparator` configuration permitting only `[propext, Quot.sound, Classical.choice]` |
-| [`formalization.yaml`](formalization.yaml) | Public metadata, provenance, classification, and statement alignment (`v0.4`) |
-| [`Rudolph.lean`](Rudolph.lean) | Root verification module checking both `rudolph` and `independent` (`LinearIndependent ℤ`) |
-| [`Frontier/`](Frontier/) | Smooth 4D concordance, plane-curve singularity links, trace obstruction, and branched-cover proof |
-| [`Canon/`](Canon/) | Singular homology, cap duality, Hurewicz, and manifold degree background (79 modules) |
+The [statement](Challenge.lean) describes a knot in the unit three-sphere in two complex coordinates. An algebraic knot is the oriented link of a plane curve singularity. A negative copy reverses the parameter and reflects one ambient real coordinate. The disk condition fixes the boundary image without choosing a collar or framing.
 
-## Local Build & Multi-Kernel Replay
+The proof uses the disk exterior and the return map on a page of the knot fibration. If a signed count is nonzero, the trace obstruction rules out a particular equivariant branched covering of a capped surface. [The construction](Frontier/RudolphGlobal10/Proofs.lean) supplies such a covering on that same surface, giving a [contradiction](Frontier/RudolphReject10/Proofs.lean).
 
-Requires [`elan`](https://github.com/leanprover/elan) and `bubblewrap` (`bwrap`) on Linux or WSL. [`lean-toolchain`](lean-toolchain) pins `leanprover/lean4:v4.37.1`, which bundles `lake comparator`, `leanexport`, `nanoda_bin`, and `con-ron`.
+The [annulus comparison](Frontier/RudolphAnnulus8M/Proofs.lean) identifies equality in the quotient with smooth concordance by an annulus in the product of the three-sphere and an interval. The [final proof](Frontier/RudolphProof10/Proofs.lean) uses this comparison to derive integer linear independence.
+
+## What the checks cover
+
+| File | Purpose |
+| --- | --- |
+| [Challenge.lean](Challenge.lean) | States the geometric vanishing theorem independently. Its single intentional `sorry` marks the statement to be proved. |
+| [Solution.lean](Solution.lean) | Supplies the proof of `Frontier.RudolphSmooth.rudolph` without importing the challenge. |
+| [comparator.json](comparator.json) | Selects that one declaration and permits only `propext`, `Quot.sound` and `Classical.choice`. |
+| [Rudolph.lean](Rudolph.lean) | Checks the geometric and group formulations, including `Frontier.RudolphProof10.independent`, and prints their axiom dependencies. |
+| [Sanity.lean](Frontier/RudolphSmooth/Sanity.lean) | Tests the unknot, flat disk, connected sums, boundary conditions, inverse signs and multiplicities. |
+| [formalization.yaml](formalization.yaml) | Records sources, authorship, automation, review and scope. |
+
+Comparator checks the single selected statement against its proof. The group formulation is checked by the root module. See [GitHub Actions](https://github.com/Thraetaona/rudolph-1976-palomar/actions) for results at a particular commit. A successful build and an independent kernel replay are separate checks.
+
+## Reproduction
+
+This is a Lean 4.37.1 port of the [original Lean 4.34.1 release](https://github.com/Thraetaona/rudolph-1976-lean/tree/v0.1.0), archived on [Zenodo](https://doi.org/10.5281/zenodo.25730769). Use Linux or WSL with [elan](https://github.com/leanprover/elan), Python 3 and Bubblewrap installed. Run these commands from the repository root as an unprivileged user.
 
 ```sh
 python3 scripts/check-lean-sources.py
 lake exe cache get
-lake build Challenge Solution Rudolph
+lake build Challenge Solution Rudolph Frontier.RudolphSmooth.Sanity
 ./scripts/verify-comparator.sh
 ```
 
-## Author & License
+The [verification script](scripts/verify-comparator.sh) uses the pinned toolchain and its bundled kernels. The repository follows the [Palomar format](https://palomar-registry.org/how-to-submit). The [submission form](https://submit.palomar-registry.org/) takes an immutable commit.
 
-**[Fereydoun Memarzanjany](https://www.linkedin.com/in/thraetaona/)** ([@Thraetaona](https://github.com/Thraetaona)). AI tools assisted in developing and formalizing the Lean proofs.
+## Author and license
 
-Licensed under [Apache-2.0](LICENSE); see [`NOTICE`](NOTICE) for third-party attributions.
+**[Fereydoun Memarzanjany](https://www.linkedin.com/in/thraetaona/)** ([@Thraetaona](https://github.com/Thraetaona)) directed the project. AI agents contributed to the mathematical arguments, Lean proofs, verification and documentation. See the [project disclosure](formalization.yaml).
+
+Released under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for third-party credits.

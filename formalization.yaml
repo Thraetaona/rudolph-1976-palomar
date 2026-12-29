@@ -4,16 +4,13 @@ version: "v0.4"
 project:
   name: "Rudolph's Conjecture (1976) in Smooth Knot Concordance"
   description: >-
-    Machine-checked Lean 4 proof of Rudolph's Conjecture (1976) in 4-dimensional
-    smooth knot topology: nontrivial algebraic knots (links of isolated
-    irreducible complex plane curve singularities) are linearly independent over
-    the integers in the smooth knot concordance group. Equivalently, if a finite
-    signed connected sum of pairwise non-isotopic nontrivial algebraic knots in
-    the unit 3-sphere bounds a smooth properly embedded disk in the closed unit
-    4-ball, then every knot type has vanishing net signed multiplicity. As an
-    immediate consequence, every smoothly slice signed connected sum of
-    algebraic knots is ribbon, resolving the Slice-Ribbon Conjecture for all
-    signed connected sums of algebraic knots.
+    This Lean 4 formalization proves that nontrivial algebraic knots are
+    linearly independent over the integers in the smooth knot concordance group.
+    The geometric statement allows a finite list of pairwise non-isotopic
+    nontrivial algebraic knot types. For any signed sum of these types, with
+    arbitrary order and repetitions, a smooth slice disk in the standard
+    four-ball forces the signed count of each type to vanish. The README
+    explains the resulting ribbon corollary as an informal deduction.
   authors:
     - "Fereydoun Memarzanjany"
   license: "Apache-2.0"
@@ -30,25 +27,26 @@ sources:
       - "Fereydoun Memarzanjany"
     id: "https://doi.org/10.5281/zenodo.25730769"
     type: "original-proof"
-    location: "https://github.com/Thraetaona/rudolph-1976-lean"
+    location: "https://github.com/Thraetaona/rudolph-1976-lean/tree/v0.1.0"
     relationship: "other"
     note: >-
-      Original Lean 4 proof first presented by this formalization (archived on
-      Zenodo at DOI 10.5281/zenodo.25730769 under Lean v4.34.1 and ported here
-      to Lean v4.37.1 and Lean's module system for Palomar multi-kernel
-      Comparator verification).
+      This proof first appeared in the author's Lean 4.34.1 formalization.
+      This repository ports that same formalization to Lean 4.37.1 and
+      separates the Challenge and Solution for Comparator. Historical
+      priority has not been established.
     license: "Apache-2.0"
     author_endorsement: "participated"
   - title: "How independent are the knot-cobordism classes of links of plane curve singularities?"
     authors:
       - "Lee Rudolph"
-    id: "https://www.ams.org/journals/notices/197606/197606FullIssue.pdf"
-    type: "article"
-    location: "Notices of the American Mathematical Society 23(6), 1976, p. 410"
+    id: "Notices Amer. Math. Soc. 23 (1976), p. 410, Queries"
+    type: "paper"
+    location: "Notices of the American Mathematical Society 23 (1976), p. 410"
     relationship: "background"
     note: >-
-      Original 1976 problem statement posing the linear independence of
-      algebraic knots in the smooth knot concordance group.
+      Historical question on independence. See Rudolph's own account in
+      section 4 of https://arxiv.org/abs/math/0106058 and the precise smooth
+      formulation in Conjecture 1 of Conway, Kim and Politarczyk.
     author_endorsement: "not-contacted"
   - title: "Nonslice linear combinations of iterated torus knots"
     authors:
@@ -56,7 +54,7 @@ sources:
       - "Min Hoon Kim"
       - "Wojciech Politarczyk"
     id: "https://doi.org/10.2140/agt.2023.23.765"
-    type: "article"
+    type: "paper"
     location: "Algebraic & Geometric Topology 23(2), 2023, Conjecture 1, pp. 765-802"
     relationship: "background"
     note: >-
@@ -69,7 +67,7 @@ related_formalizations:
     relationship: "adapts"
     note: >-
       Upstream Lean v4.34.1 release (v0.1.0, DOI 10.5281/zenodo.25730769) by the
-      same author; ported here to Lean v4.37.1 with Challenge/Solution separation.
+      same author, ported here to Lean v4.37.1 with Challenge/Solution separation.
   - id: "https://github.com/formal-math-library/quantum-topology"
     relationship: "builds-on"
     note: >-
@@ -80,13 +78,11 @@ related_formalizations:
 
 status:
   scope: >-
-    Complete proof of Rudolph's Conjecture (1976) in smooth 4-dimensional knot
-    concordance, both in the direct slice-disk multiplicity-vanishing formulation
-    audited by Challenge.lean (Frontier.RudolphSmooth.rudolph) and in the
-    quotient smooth concordance group formulation
-    (Frontier.RudolphProof10.independent : LinearIndependent Z (value ∘ knot)).
-    No sorry, admit, unsafe, partial, or custom axioms are used anywhere in the
-    proof development.
+    The Lean proof establishes the geometric vanishing theorem and integer
+    linear independence in the smooth concordance group. The public Challenge
+    states the geometric theorem independently with a single intentional
+    placeholder. The counts below describe the proof, which does not import
+    Challenge. The root module checks the group formulation separately.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -113,77 +109,84 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: []
+      models: ["OpenAI Astra 6.3", "Google Gemini"]
       framework: "AI coding agents with Lean 4 / Lake verification loop"
       tool_setup: >-
-        Human-directed proof architecture and geometric specification paired with
-        AI coding agents operating against strict Lean 4 compiler checks
-        (autoImplicit = false, warningAsError = true, zero sorry/axiom guards).
+        Human-directed research with AI agents using Lean 4 and Lake.
+        Checks include independent statement and proof modules, sanity
+        examples, axiom readouts and deliberate changes to the definitions
+        of sign and inverse. The original release used Lean 4.34.1. This
+        repository uses Lean 4.37.1.
       cost:
         wall_time: "multi-week research and formalization effort"
         spend_usd: "self-funded subscriptions, API credits, and GPU rentals (not tracked as a single figure)"
         hardware: "local Windows/WSL workstation and rented cloud GPUs"
       prompting_notes: >-
-        Iterative decomposition of the smooth 4-dimensional topology, plane-curve
-        singularity link, cyclic-cover homological trace obstruction, and
-        equivariant branched-cover contradiction into 1,325 modular Lean files
-        with explicit statement/proof separation and non-vacuity sanity checks.
+        Agents split the proof into geometric definitions, cyclic covers,
+        the trace obstruction and the construction of an equivariant
+        branched cover. Separate reviews compared the formal statement
+        with the published question.
   spend_usd: "self-funded (not tracked as a single figure)"
   notes: >-
-    Solo, self-funded effort by Fereydoun Memarzanjany using AI tools to assist
-    in developing and formalizing the Lean 4 proofs, with every module checked
-    mechanically by Lean's kernel and independent external kernels.
-
+    Fereydoun Memarzanjany directed the project. Astra 6.3 agents contributed
+    to mathematical arguments, Lean proofs, verification and documentation.
+    Earlier work included Gemini agents. The listed models describe the
+    broader project. Comparator targets only the geometric theorem.
 fidelity:
   divergences: >-
     None known. Challenge.lean formulates smooth knots in S^3 subset C x C,
-    smooth ambient parametrized isotopy, connected sum via hemisphere splices,
+    smooth isotopy through parametrized embeddings, connected sum via hemisphere splices,
     links of isolated complex plane curve singularities (Algebraic), and smooth
     properly embedded slice disks in B^4 (Disk) directly in terms of Mathlib
     C^infinity calculus and complex analyticity on C x C without auxiliary
     collar, framing, or transversality hypotheses. Equivalence with smooth
     product-annulus concordance in [0,1] x S^3 is proved in
-    Frontier/RudolphAnnulus8M, equivalence of irreducible plane curve germs with
-    connected singularity links is proved in Frontier/RudolphClassical6Types,
-    and Z-linear independence in the smooth concordance quotient group is derived
-    in Frontier/RudolphProof10.independent.
+    Frontier/RudolphAnnulus8M. The ambient isotopy comparison is in
+    Frontier/RudolphAmbientOriented. For an isolated singular germ,
+    Frontier/RudolphClassical6Branch.full relates primality of its local
+    vanishing ideal to the full oriented small link being a knot.
+    Frontier/RudolphProof10.independent proves integer linear independence
+    in the resulting group. Scope excludes topological concordance and
+    the general slice-ribbon conjecture.
 
 review:
   status: "self-assessed"
   reviewers:
     - "Fereydoun Memarzanjany"
   notes: >-
-    Audited the 141-line geometric statement surface (Challenge.lean /
-    Frontier/RudolphSmooth/Statements.lean) together with non-vacuity and
-    negative-control sanity theorems in Frontier/RudolphSmooth/Sanity.lean
-    (exhibiting concrete algebraic knots such as the trefoil, verifying non-isotopy
-    to the unknot, and checking slice-disk hypotheses) and equivalence with the
-    quotient smooth concordance group in Frontier/RudolphProof10/Proofs.lean.
+    The geometric definitions are in Challenge.lean and
+    Frontier/RudolphSmooth/Statements.lean. Frontier/RudolphSmooth/Sanity.lean
+    tests the standard unknot, flat disk, splices, incorrect boundaries,
+    inverse signs and multiplicities. The group equivalence is proved in
+    Frontier/RudolphAnnulus8M.compare. Assessment of the match with the
+    classical definitions remains a mathematical review question.
 
 alignment:
   namespace: "Frontier.RudolphSmooth"
   statements:
-    - source: "Rudolph (1976), Notices AMS 23, p. 410; Conway-Kim-Politarczyk (2023), Conjecture 1"
+    - source: "Rudolph (1976), Notices AMS 23, p. 410 and Conway-Kim-Politarczyk (2023), Conjecture 1"
       lean: "Frontier.RudolphSmooth.rudolph"
       module: "Solution"
       status: "proved"
       note: >-
-        Geometric slice-disk formulation: any finite signed connected sum of
-        pairwise non-isotopic, nontrivial algebraic knots bounding a smooth
-        properly embedded disk in B^4 has vanishing net signed multiplicity for
-        each knot type. Checked by lake comparator against Challenge.lean.
-    - source: "Rudolph (1976), Notices AMS 23, p. 410; Conway-Kim-Politarczyk (2023), Conjecture 1"
+        If a signed sum of nontrivial algebraic knots bounds a smooth
+        properly embedded disk in the standard four-ball, the sum has
+        vanishing net signed multiplicity for each knot type. Comparator
+        compares this statement against Challenge.lean.
+    - source: "Rudolph (1976), Notices AMS 23, p. 410 and Conway-Kim-Politarczyk (2023), Conjecture 1"
       lean: "Frontier.RudolphProof10.independent"
       module: "Frontier.RudolphProof10.Proofs"
       status: "proved"
       note: >-
-        Algebraic formulation: Z-linear independence of nontrivial algebraic
+        This theorem gives Z-linear independence of nontrivial algebraic
         knot types in the smooth knot concordance group (LinearIndependent Z
-        (value ∘ knot)), derived directly from Frontier.RudolphSmooth.rudolph.
+        (value ∘ knot)). This follows from Frontier.RudolphProof10.rudolph
+        and Frontier.RudolphAnnulus8M.compare. The declaration is checked
+        by Rudolph.lean and is outside the selected Comparator declaration.
 
 acknowledgements: >-
   Built on Lean 4 and Mathlib (leanprover-community/mathlib4). Portions of the
   singular-homology and manifold-duality background under Canon/ (and five
   adapted modules under Frontier/) derive from Quantum topology in Lean
-  (formal-math-library/quantum-topology, Apache-2.0); see NOTICE for full
+  (formal-math-library/quantum-topology, Apache-2.0). See NOTICE for full
   attributions.
